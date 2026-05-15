@@ -20,8 +20,15 @@ public class Event
     [JsonPropertyName("time")]
     public string? Time { get; set; }
 
+    // The API may return the verdict in any of these fields
     [JsonPropertyName("signal")]
     public string? Signal { get; set; }
+
+    [JsonPropertyName("verdict")]
+    public string? Verdict { get; set; }
+
+    [JsonPropertyName("Verdict")]
+    public string? VerdictCapital { get; set; }
 
     [JsonPropertyName("payload")]
     public Dictionary<string, object>? Payload { get; set; }
@@ -32,17 +39,16 @@ public class Event
     [JsonPropertyName("anomaly_score")]
     public double? AnomalyScore { get; set; }
 
+    /// <summary>
+    /// Returns the normalized BLOCK/ALLOW verdict from the API response.
+    /// Checks all possible field names: signal, verdict, Verdict, decision.verdict
+    /// Matches Python's normalize_event_response logic.
+    /// </summary>
     public string GetVerdict()
     {
-        if (!string.IsNullOrEmpty(Signal))
-        {
-            return Signal;
-        }
-        if (Decision != null && !string.IsNullOrEmpty(Decision.Verdict))
-        {
-            return Decision.Verdict;
-        }
-        return string.Empty;
+        // Check all possible fields — same order as Python's normalize_event_response
+        var raw = Signal ?? Verdict ?? VerdictCapital ?? Decision?.Verdict ?? string.Empty;
+        return string.IsNullOrEmpty(raw) ? string.Empty : raw.ToUpperInvariant();
     }
 }
 

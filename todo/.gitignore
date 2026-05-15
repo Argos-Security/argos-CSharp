@@ -1,0 +1,29 @@
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+
+# IDE specific files
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Azure Functions specific
+.python_packages/
+.funcignore
+artifacts/
+bin/
+obj/
+local.settings.json
+
+# Packages
+*.nupkg
+# Restore artifacts
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# OS specific
+.DS_Store
+Thumbs.db

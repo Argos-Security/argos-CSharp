@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "NbKp168B2zGAaT1dd56c2wUQBAbYLo+bpnN5zqD2NWeCz7ctMUFbLsEbRbLiVjEl7hdQqaKBEWyrQ/dZ9HPFbQ==",
+  "dgSpecHash": "GrGIWKLA0C1r+nTZ/H9CoZM+oCpW0zXI62yIdQ8SR6dVW4++9leB6idBY/wY/5bIyIn5cXEd9w2eW76OiBlimA==",
   "success": true,
   "projectFilePath": "/home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/TodoApp.AspNetCore.csproj",
   "expectedPackageFiles": [
-    "/home/essam/.nuget/packages/system.text.encodings.web/8.0.0/system.text.encodings.web.8.0.0.nupkg.sha512",
-    "/home/essam/.nuget/packages/system.text.json/8.0.0/system.text.json.8.0.0.nupkg.sha512"
+    "/home/essam/.nuget/packages/system.io.pipelines/9.0.4/system.io.pipelines.9.0.4.nupkg.sha512",
+    "/home/essam/.nuget/packages/system.text.encodings.web/9.0.4/system.text.encodings.web.9.0.4.nupkg.sha512",
+    "/home/essam/.nuget/packages/system.text.json/9.0.4/system.text.json.9.0.4.nupkg.sha512"
   ],
   "logs": []
 }

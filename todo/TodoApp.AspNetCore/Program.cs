@@ -9,7 +9,7 @@ using Argos.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var apiKey = Environment.GetEnvironmentVariable("argus_env_f52569707c0778c53a85203022e59a95");
+var apiKey = Environment.GetEnvironmentVariable("ARGOS_API_KEY") ?? "argus_env_f52569707c0778c53a85203022e59a95";
 
 builder.Services.AddArgos(options =>
 {

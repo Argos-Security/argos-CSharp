@@ -101,7 +101,17 @@ public class ArgosClient : IArgosClient
         {
             if (normalizedMetadata.TryGetValue("client_ip", out var clientIp) && normalizedMetadata.TryGetValue("env_id", out var envId))
             {
-                _ = BlockIpAsync(clientIp, envId, "Auto-blocked: BLOCK verdict").ContinueWith(t => { });
+                // Immediately update the local cache so the NEXT request is blocked right away
+                // without waiting for the async BlockIpAsync call to complete
+                _blocklistCache.Set($"ip:{clientIp}", true, "Auto-blocked: BLOCK verdict");
+
+                _ = BlockIpAsync(clientIp, envId, "Auto-blocked: BLOCK verdict").ContinueWith(t => 
+                {
+                    if (t.IsFaulted)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[Argos] Auto-block failed for IP {clientIp}: {t.Exception?.Message}");
+                    }
+                });
             }
         }
 
@@ -277,14 +287,32 @@ public class ArgosClient : IArgosClient
                 if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized) throw new ArgosAuthenticationException("Invalid API key", (int)response.StatusCode, content);
                 if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 {
+                    // 403 on ingest = BLOCK verdict from the ML engine.
+                    // Always try to deserialize as Event and set Signal=BLOCK as fallback.
+                    if (typeof(T) == typeof(Event))
+                    {
+                        try
+                        {
+                            var evt = JsonSerializer.Deserialize<Event>(content, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                            if (evt != null)
+                            {
+                                // Ensure the BLOCK signal is set even if the field name differs
+                                if (string.IsNullOrEmpty(evt.Signal))
+                                {
+                                    evt.Signal = "BLOCK";
+                                }
+                                return (T)(object)evt;
+                            }
+                        }
+                        catch { /* fall through */ }
+                        // Return a synthetic BLOCK event so middleware always blocks correctly
+                        return (T)(object)new Event { Signal = "BLOCK", Decision = new Models.Decision { Verdict = "BLOCK", Reason = "Blocked by Argos security policy" } };
+                    }
+                    // For non-Event types (e.g., JsonElement), try to parse first
                     try
                     {
                         var doc = JsonDocument.Parse(content);
-                        if (doc.RootElement.TryGetProperty("event_id", out _) || doc.RootElement.TryGetProperty("id", out _))
-                        {
-                            if (typeof(T) == typeof(Event)) return (T)(object)JsonSerializer.Deserialize<Event>(content, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-                            if (typeof(T) == typeof(JsonElement)) return (T)(object)doc.RootElement;
-                        }
+                        if (typeof(T) == typeof(JsonElement)) return (T)(object)doc.RootElement;
                     }
                     catch { /* ignore */ }
                     throw new ArgosAuthenticationException("Access denied", (int)response.StatusCode, content);

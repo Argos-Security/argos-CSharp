@@ -1,0 +1,5 @@
+is_global = true
+build_property.RootNamespace = Argos
+build_property.ProjectDir = /home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 

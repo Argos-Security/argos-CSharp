@@ -29,3 +29,7 @@
 /home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/obj/Debug/net8.0/TodoApp.AspNetCore.pdb
 /home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/obj/Debug/net8.0/TodoApp.AspNetCore.genruntimeconfig.cache
 /home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/obj/Debug/net8.0/ref/TodoApp.AspNetCore.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/bin/Debug/net8.0/System.IO.Pipelines.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/bin/Debug/net8.0/System.Text.Json.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/todo/TodoApp.AspNetCore/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll

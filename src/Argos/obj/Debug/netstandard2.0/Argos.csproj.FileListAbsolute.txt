@@ -1,0 +1,11 @@
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/bin/Debug/netstandard2.0/Argos.deps.json
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/bin/Debug/netstandard2.0/Argos.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/bin/Debug/netstandard2.0/Argos.pdb
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.csproj.AssemblyReference.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.GeneratedMSBuildEditorConfig.editorconfig
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.AssemblyInfoInputs.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.AssemblyInfo.cs
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.csproj.CoreCompileInputs.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.sourcelink.json
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos/obj/Debug/netstandard2.0/Argos.pdb
