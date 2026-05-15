@@ -16,11 +16,11 @@ var host = new HostBuilder()
     })
     .ConfigureServices(services =>
     {
-        var apiKey = Environment.GetEnvironmentVariable("ARGOS_API_KEY") ?? "argus_env_b814279536d6fe631e94105ec008adee";
+        var apiKey = Environment.GetEnvironmentVariable("argus_env_f52569707c0778c53a85203022e59a95") ?? "argus_env_b814279536d6fe631e94105ec008adee";
         services.AddArgos(options =>
         {
             options.ApiKey = apiKey;
-            options.BaseUrl = "http://localhost:7656";
+            options.BaseUrl = "https://api.argossecops.com";
             options.AutoBlockOnBlock = true;
         });
     })
