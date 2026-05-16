@@ -165,6 +165,39 @@ When calling `builder.Services.AddArgos(options => ...)`, you can configure the 
 | `AutoBlockOnBlock` | `false` | If true, automatically adds malicious IPs to your blocklist |
 | `BlocklistCacheTTL` | `60s` | Time-to-live for local blocklist cache |
 
+## 🎮 Demo: Todo apps
+
+Two working demos live in [`todo/`](todo/):
+
+| Demo | Path | Purpose |
+|---|---|---|
+| **ASP.NET Core** | [`todo/TodoApp.AspNetCore/`](todo/TodoApp.AspNetCore/) | Minimal API + Argos middleware |
+| **Azure Functions** | [`todo/TodoApp.AzureFunctions/`](todo/TodoApp.AzureFunctions/) | Isolated-worker Function with Argos |
+
+### Run the ASP.NET Core demo
+
+```bash
+cd todo/TodoApp.AspNetCore
+ARGOS_API_KEY=your_key dotnet run
+```
+
+Then open [http://localhost:3001](http://localhost:3001) and try:
+
+| Input | Expected |
+|---|---|
+| `Buy milk` | ✅ Saved |
+| `<script>alert('xss')</script>` | 🚫 Blocked with `403` and `X-Argos-Verdict: BLOCK` |
+| `'; DROP TABLE users; --` | 🚫 Blocked |
+
+### Run the Azure Functions demo
+
+```bash
+cd todo/TodoApp.AzureFunctions
+ARGOS_API_KEY=your_key func start
+```
+
+---
+
 ## 🛠 Manual SDK Usage
 
 If you need to bypass middleware and interact with the Argos API directly, inject `IArgosClient` into your classes:

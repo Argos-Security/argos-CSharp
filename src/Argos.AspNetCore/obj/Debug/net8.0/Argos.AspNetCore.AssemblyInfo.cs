@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Argos Security SDK integration for ASP.NET Core")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ad79430fbf16169090edaff5e62d50296257cfb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e1eb5e5529a3a0fd433dea88ec7e805f1331a84")]
 [assembly: System.Reflection.AssemblyProductAttribute("Argos.AspNetCore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Argos.AspNetCore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
