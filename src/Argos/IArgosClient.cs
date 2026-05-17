@@ -8,6 +8,7 @@ namespace Argos;
 public interface IArgosClient : IDisposable
 {
     ArgosConfig Config { get; }
+    Validation.SpecValidator SpecValidator { get; }
     Task InitializeAsync();
     Task<Event> IngestAsync(Dictionary<string, object> payload, Dictionary<string, string>? metadata = null);
     Task<List<Event>> IngestBatchAsync(List<Dictionary<string, object>> payloads, List<Dictionary<string, string>>? metadatas = null);

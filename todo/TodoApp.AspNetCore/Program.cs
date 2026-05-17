@@ -67,6 +67,31 @@ app.MapPatch("/api/todos/{id:int}", (int id, TodoUpdate input) =>
     return Results.NotFound(new { error = "Not found" });
 });
 
+// Argos admin: spec validator status
+app.MapGet("/api/argos/spec-status", () =>
+{
+    var sv = argosClient.SpecValidator;
+    return Results.Ok(new
+    {
+        loaded      = sv.IsLoaded,
+        last_fetch  = sv.LastFetch?.ToString("o"),
+        ttl_seconds = 3600,
+        path_count  = sv.PathCount,
+    });
+});
+
+// Argos admin: run a manual spec validation
+app.MapPost("/api/argos/validate", async (ValidateInput input) =>
+{
+    var result = await argosClient.SpecValidator.ValidateAsync(
+        input.Method ?? "GET",
+        input.Path   ?? "/",
+        body: input.Body);
+    return result == null
+        ? Results.Ok(new { skipped = true, reason = "spec not loaded" })
+        : Results.Ok(result);
+});
+
 app.Run("http://localhost:3001");
 
 class Todo
@@ -84,4 +109,11 @@ class TodoInput
 class TodoUpdate
 {
     public bool Completed { get; set; }
+}
+
+class ValidateInput
+{
+    public string? Method { get; set; }
+    public string? Path   { get; set; }
+    public string? Body   { get; set; }
 }

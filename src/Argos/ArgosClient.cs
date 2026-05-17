@@ -20,12 +20,14 @@ public class ArgosClient : IArgosClient
     private readonly CircuitBreaker _circuitBreaker;
     private readonly RetryCalculator _retryCalculator;
     private readonly BlocklistCache _blocklistCache;
-    
+    private readonly Validation.SpecValidator _specValidator;
+
     private readonly ConcurrentQueue<(Dictionary<string, object> Payload, Dictionary<string, string> Metadata)> _eventQueue = new();
     private Timer? _flushTimer;
     private readonly SemaphoreSlim _flushLock = new(1, 1);
-    
+
     public ArgosConfig Config { get; }
+    public Validation.SpecValidator SpecValidator => _specValidator;
 
     public ArgosClient(ArgosConfig config, HttpClient? httpClient = null)
     {
@@ -40,6 +42,10 @@ public class ArgosClient : IArgosClient
         _circuitBreaker = new CircuitBreaker(Config.CircuitBreakerThreshold, Config.CircuitBreakerTimeout);
         _retryCalculator = new RetryCalculator(Config);
         _blocklistCache = new BlocklistCache(Config.BlocklistCacheTTL);
+        _specValidator = new Validation.SpecValidator(Config.BaseUrl, Config.ApiKey, _httpClient);
+
+        // Background spec fetch — never blocks construction
+        _ = _specValidator.InitializeAsync();
 
         if (Config.FlushInterval > TimeSpan.Zero)
         {
@@ -92,7 +98,8 @@ public class ArgosClient : IArgosClient
 
         var normalizedMetadata = NormalizeMetadata(payload, metadata);
         Validation.MetadataValidator.Validate(normalizedMetadata);
-        
+        await ValidateSpecLocallyAsync(payload, normalizedMetadata);
+
         var data = new { payload, metadata = normalizedMetadata };
         var response = await RequestAsync<Event>(HttpMethod.Post, "/api/v1/ingest", data);
         response.Payload = payload;
@@ -344,6 +351,39 @@ public class ArgosClient : IArgosClient
             }
         }
         throw lastError ?? new ArgosException("Unknown error occurred");
+    }
+
+    private async Task ValidateSpecLocallyAsync(Dictionary<string, object> payload, Dictionary<string, string> meta)
+    {
+        try
+        {
+            if (!payload.TryGetValue("event", out var eventObj) || eventObj is not Dictionary<string, object> evt) return;
+            if (!evt.TryGetValue("method", out var methodObj) || methodObj is not string method) return;
+            if (!evt.TryGetValue("path", out var pathObj) || pathObj is not string path) return;
+
+            IDictionary<string, string>? headers = null;
+            IDictionary<string, string>? query = null;
+            string? body = null;
+            if (payload.TryGetValue("data", out var dataObj) && dataObj is Dictionary<string, object> data)
+            {
+                if (data.TryGetValue("headers", out var hObj) && hObj is Dictionary<string, string> h) headers = h;
+                if (data.TryGetValue("query", out var qObj) && qObj is Dictionary<string, string> q) query = q;
+                if (data.TryGetValue("body", out var bObj) && bObj is string b) body = b;
+            }
+
+            var result = await _specValidator.ValidateAsync(method, path, headers, query, body);
+            if (result != null)
+            {
+                meta["sdk_validation"] = JsonSerializer.Serialize(result, new JsonSerializerOptions
+                {
+                    PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
+                });
+            }
+        }
+        catch (Exception e)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Argos-SDK] Event local validation error: {e.Message}");
+        }
     }
 
     public void Dispose()
