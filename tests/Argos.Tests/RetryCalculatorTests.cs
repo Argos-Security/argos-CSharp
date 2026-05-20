@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 using Argos;
-using Argos.Core;
+using Argos.Domain.Resilience;
 
 namespace Argos.Tests;
 

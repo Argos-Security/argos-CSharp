@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main  ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: dotnet test
+        run: dotnet test --nologo tests/Argos.Tests/Argos.Tests.csproj
+
+  integration:
+    name: Integration · ASP.NET Core
+    runs-on: ubuntu-latest
+    needs: unit
+    env:
+      ARGOS_API_KEY: ${{ secrets.ARGOS_TEST_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build test app
+        working-directory: test-apps/aspnetcore
+        run: dotnet build --nologo
+      - name: Boot + smoke + block
+        working-directory: test-apps/aspnetcore
+        run: |
+          PORT=18701 dotnet run --no-build > /tmp/app.log 2>&1 &
+          PID=$!
+          for _ in $(seq 1 60); do
+            ss -ltn 2>/dev/null | grep -q ":18701" && break
+            sleep 0.5
+          done
+          sleep 5
+          bash $GITHUB_WORKSPACE/test-apps/_scripts/smoke.sh 18701 "cs/aspnetcore"
+          if [[ -n "${ARGOS_API_KEY:-}" ]]; then
+            bash $GITHUB_WORKSPACE/test-apps/_scripts/block-fresh.sh 18701 "cs/aspnetcore"
+          fi
+          kill $PID 2>/dev/null || true
+          tail -20 /tmp/app.log

@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using Xunit;
-using Argos.Core;
+using Argos.Domain.Caching;
 
 namespace Argos.Tests;
 

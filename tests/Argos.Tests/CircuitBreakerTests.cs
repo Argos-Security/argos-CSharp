@@ -1,6 +1,6 @@
 using System;
 using Xunit;
-using Argos.Core;
+using Argos.Domain.Resilience;
 using System.Threading;
 
 namespace Argos.Tests;

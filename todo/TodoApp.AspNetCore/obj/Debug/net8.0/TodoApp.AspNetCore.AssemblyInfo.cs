@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TodoApp.AspNetCore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+120468c2e3e7d2ec1ab9830259a52b8140e50e02")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0833bc933b47e2d281b274c3404c160e9bac1276")]
 [assembly: System.Reflection.AssemblyProductAttribute("TodoApp.AspNetCore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TodoApp.AspNetCore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

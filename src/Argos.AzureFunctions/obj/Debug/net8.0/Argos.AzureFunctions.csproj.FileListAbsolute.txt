@@ -1,0 +1,16 @@
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/bin/Debug/net8.0/Argos.AzureFunctions.deps.json
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/bin/Debug/net8.0/Argos.AzureFunctions.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/bin/Debug/net8.0/Argos.AzureFunctions.pdb
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/bin/Debug/net8.0/Argos.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/bin/Debug/net8.0/Argos.pdb
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.csproj.AssemblyReference.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.GeneratedMSBuildEditorConfig.editorconfig
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.AssemblyInfoInputs.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.AssemblyInfo.cs
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.csproj.CoreCompileInputs.cache
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.sourcelink.json
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.csproj.CopyComplete
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/refint/Argos.AzureFunctions.dll
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/Argos.AzureFunctions.pdb
+/home/essam/work/new workflow/argos/sdk/argos-c#/src/Argos.AzureFunctions/obj/Debug/net8.0/ref/Argos.AzureFunctions.dll
