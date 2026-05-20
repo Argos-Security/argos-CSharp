@@ -82,7 +82,11 @@ public class ArgosClient : IArgosClient
         _health      = new HealthCheckUseCase(transport);
         _queue       = new EventQueueUseCase(config, _ingestBatch);
 
+        // Fire-and-forget bootstrap. Both calls are best-effort: any failure
+        // is logged via IDiagnostics and the SDK keeps running. Parity with
+        // the Go reference SDK which auto-detects env_id at construction.
         _ = _specSvc.InitializeAsync();
+        _ = _detectEnv.ExecuteAsync();
 
         if (config.FlushInterval > TimeSpan.Zero)
             _flushTimer = new Timer(_ => _ = FlushQueueAsync(), null, config.FlushInterval, config.FlushInterval);

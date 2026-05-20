@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Argos Security SDK Core Library")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce7e61f35aacb2bf1f75f0cb1693ae0f21242879")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+627fff9f5f9dea5610d2ded69b38a61c4895abb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Argos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Argos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Argos.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0833bc933b47e2d281b274c3404c160e9bac1276")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+627fff9f5f9dea5610d2ded69b38a61c4895abb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Argos.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Argos.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

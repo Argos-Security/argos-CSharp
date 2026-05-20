@@ -15,7 +15,7 @@ public class ArgosMiddlewareConfig
 {
     public string Mode { get; set; } = "async";
     public bool IncludeHeaders { get; set; } = false;
-    public bool IncludeBody { get; set; } = false;
+    public bool IncludeBody { get; set; } = true;
     public List<string> ExcludePaths { get; set; } = new();
     public string IdentityHeader { get; set; } = "X-User-ID";
     public bool CheckBlocklist { get; set; } = true;
