@@ -4,7 +4,16 @@ All notable changes to the Argos C# SDK. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project uses
 semantic versioning.
 
-## [1.1.0] — 2026-12-03
+## [1.1.0]
+
+### Changed
+
+- NuGet package IDs are `Argos.Sdk`, `Argos.Sdk.AspNetCore`,
+  `Argos.Sdk.AzureFunctions` and `Argos.Sdk.AspNet`. The old `Argos` ID belongs
+  to an unrelated project on nuget.org.
+- The package project URL points at the public documentation rather than the
+  private source repository.
+ — 2026-12-03
 
 ### Added
 

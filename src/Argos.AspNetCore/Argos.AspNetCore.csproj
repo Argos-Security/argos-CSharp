@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>net6.0;net8.0;net9.0</TargetFrameworks>
-    <PackageId>Argos.AspNetCore</PackageId>
+    <PackageId>Argos.Sdk.AspNetCore</PackageId>
     <Description>Argos Security SDK integration for ASP.NET Core (.NET 6, 8 and 9).</Description>
   </PropertyGroup>
 

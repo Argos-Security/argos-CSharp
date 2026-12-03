@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <PackageId>Argos.AzureFunctions</PackageId>
+    <PackageId>Argos.Sdk.AzureFunctions</PackageId>
     <Description>Argos Security SDK integration for Azure Functions (isolated worker).</Description>
   </PropertyGroup>
 

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <PackageId>Argos</PackageId>
+    <PackageId>Argos.Sdk</PackageId>
     <Description>Argos Security SDK core library: v2 event ingestion, blocklist checks, retries, circuit breaker and OpenAPI request validation.</Description>
   </PropertyGroup>
 

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>net462;net8.0</TargetFrameworks>
-    <PackageId>Argos.AspNet</PackageId>
+    <PackageId>Argos.Sdk.AspNet</PackageId>
     <Description>Argos Security SDK integration for legacy ASP.NET Web API (System.Web / .NET Framework 4.6+).</Description>
   </PropertyGroup>
 

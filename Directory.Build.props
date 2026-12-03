@@ -2,18 +2,19 @@
 
   <PropertyGroup>
     <Version>1.1.0</Version>
-    <Authors>Argos Security</Authors>
+    <Authors>Mohamed Salahy</Authors>
     <Company>Argos Security</Company>
-    <Copyright>Copyright (c) 2026 Argos Security</Copyright>
+    <Copyright>Copyright (c) 2026 Argos-Security</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/argossecops/argos-CSharp</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/argossecops/argos-CSharp</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://www.argossecops.com/docs</PackageProjectUrl>
     <PackageTags>security;threat-detection;middleware;aspnetcore;azure-functions</PackageTags>
     <LangVersion>12.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Deterministic>true</Deterministic>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <RepositoryCommit></RepositoryCommit>
+    <SourceRevisionId></SourceRevisionId>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -23,5 +24,14 @@
   <ItemGroup Condition="'$(IsPackable)' != 'false'">
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
+
+  <Target Name="ClearRepositoryMetadata" BeforeTargets="GenerateNuspec;Pack">
+    <PropertyGroup>
+      <RepositoryUrl></RepositoryUrl>
+      <RepositoryType></RepositoryType>
+      <RepositoryCommit></RepositoryCommit>
+      <SourceRevisionId></SourceRevisionId>
+    </PropertyGroup>
+  </Target>
 
 </Project>

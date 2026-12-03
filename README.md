@@ -1,6 +1,5 @@
 # Argos Security C# SDK
 
-[![CI](https://github.com/argossecops/argos-CSharp/actions/workflows/ci.yml/badge.svg)](https://github.com/argossecops/argos-CSharp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 The C# SDK for the Argos Security API. It ingests events using the **v2
@@ -14,14 +13,14 @@ Current version: **1.1.0** ([changelog](CHANGELOG.md)).
 
 | Package | Target frameworks | Purpose |
 |---|---|---|
-| `Argos` | `netstandard2.0` | Core client, v2 normaliser, resilience, OpenAPI validation |
-| `Argos.AspNetCore` | `net6.0`, `net8.0`, `net9.0` | ASP.NET Core middleware + DI |
-| `Argos.AzureFunctions` | `net8.0` | Isolated-worker middleware + DI |
-| `Argos.AspNet` | `net462`, `net8.0` | `DelegatingHandler` for Web API / legacy hosts |
+| `Argos.Sdk` | `netstandard2.0` | Core client, v2 normaliser, resilience, OpenAPI validation |
+| `Argos.Sdk.AspNetCore` | `net6.0`, `net8.0`, `net9.0` | ASP.NET Core middleware + DI |
+| `Argos.Sdk.AzureFunctions` | `net8.0` | Isolated-worker middleware + DI |
+| `Argos.Sdk.AspNet` | `net462`, `net8.0` | `DelegatingHandler` for Web API / legacy hosts |
 
 ```bash
-dotnet add package Argos
-dotnet add package Argos.AspNetCore   # or Argos.AzureFunctions / Argos.AspNet
+dotnet add package Argos.Sdk
+dotnet add package Argos.Sdk.AspNetCore   # or Argos.Sdk.AzureFunctions / Argos.Sdk.AspNet
 ```
 
 ## Quick start (verified output)
