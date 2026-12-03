@@ -212,6 +212,24 @@ Full inventory and gaps: [docs/verification.md](docs/verification.md).
 - [Limits](docs/limits.md)
 - [Changelog](CHANGELOG.md)
 
+## Release (documented, not run here)
+
+```bash
+dotnet restore Argos.sln
+dotnet test tests/Argos.Tests/Argos.Tests.csproj -c Release
+dotnet pack Argos.sln -c Release -o ./nupkg
+dotnet nuget push "./nupkg/*.nupkg" \
+  --api-key "$NUGET_API_KEY" \
+  --source https://api.nuget.org/v3/index.json \
+  --skip-duplicate
+
+git tag v1.1.0 && git push origin v1.1.0    # triggers .github/workflows/publish.yml
+```
+
+The release workflow runs only on `v*` tags; it never publishes from a pull
+request. Do not run the push command until `NUGET_API_KEY` and a release
+decision exist.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
