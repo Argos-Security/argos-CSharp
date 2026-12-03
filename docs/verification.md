@@ -78,7 +78,11 @@ scripted 5xx/4xx/429 transport tests.
 
 ## Known gaps
 
-- No live-API integration test: CI has no long-lived Argos credentials.
+- No live-API integration test: CI cannot rely on durable Argos credentials or
+  egress to the hosted gateway. The integration job instead boots the hermetic
+  mock at `test-apps/_scripts/mock-argos.py` and drives the ASP.NET Core demo
+  against it, so the SDK's HTTP/verdict path is covered end to end without a
+  network dependency.
 - Azure Functions middleware has no behavioural unit test (binding requires the
   Functions host); its DI and config are tested.
 - `net462` is compile-verified only on Linux (no Mono test host).

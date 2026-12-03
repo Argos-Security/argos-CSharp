@@ -47,6 +47,10 @@ semantic versioning.
 - `BLOCK` + HTTP 403 is surfaced as a blocked `Event`, not an authentication
   error.
 - OpenAPI taxonomy now matches the documented severity table.
+- CI integration job is hermetic: it boots
+  `test-apps/_scripts/mock-argos.py` on the runner and drives the ASP.NET Core
+  demo against it through `ARGOS_BASE_URL`, so it no longer depends on the
+  hosted API or a repository secret. Failures now surface the app/mock logs.
 
 ## [1.0.0] — 2026-01-01
 

@@ -59,6 +59,9 @@ contract does not support are listed in
 
 ## Verification
 
-- No live-API test in CI (no durable credentials).
+- CI's integration job is hermetic: it boots
+  `test-apps/_scripts/mock-argos.py` locally and points the demo at it via
+  `ARGOS_BASE_URL`. It exercises the real SDK → HTTP → verdict path but not the
+  hosted service, so the hosted API is still unverified from CI.
 - `net462` is compile-only on Linux.
 - The `todo/` demos are excluded from the solution and CI.
