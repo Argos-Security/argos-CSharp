@@ -16,7 +16,7 @@ var host = new HostBuilder()
     })
     .ConfigureServices(services =>
     {
-        var apiKey = Environment.GetEnvironmentVariable("ARGOS_API_KEY") ?? "argus_env_f52569707c0778c53a85203022e59a95";
+        var apiKey = Environment.GetEnvironmentVariable("ARGOS_API_KEY") ?? "demo-key";
         services.AddArgos(options =>
         {
             options.ApiKey = apiKey;
