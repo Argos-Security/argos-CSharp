@@ -24,7 +24,7 @@ public class SpecValidatorTests
         {
             ["/api/todos"] = new Dictionary<string, object>
             {
-                ["get"]  = new { summary = "list" },
+                ["get"] = new { summary = "list" },
                 ["post"] = new
                 {
                     summary = "create",
@@ -39,7 +39,7 @@ public class SpecValidatorTests
             },
             ["/api/todos/{id}"] = new Dictionary<string, object>
             {
-                ["patch"]  = new { summary = "update" },
+                ["patch"] = new { summary = "update" },
                 ["delete"] = new { summary = "destroy" },
             },
         },
@@ -64,8 +64,8 @@ public class SpecValidatorTests
 
     private class NullDiagnostics : IDiagnostics
     {
-        public void Info(string m)  { }
-        public void Warn(string m)  { }
+        public void Info(string m) { }
+        public void Warn(string m) { }
         public void Error(string m) { }
     }
 
@@ -73,13 +73,20 @@ public class SpecValidatorTests
         bool returnSpec = true,
         TimeSpan? ttl = null)
     {
-        var src   = new StubSpecSource
+        var src = new StubSpecSource
         {
             Responder = () => returnSpec ? JsonSerializer.Serialize(MiniSpec) : null,
         };
+        return MakeFrom(src, ttl);
+    }
+
+    private static (SpecValidationService Svc, StubSpecSource Src, StubClock Clock) MakeFrom(
+        StubSpecSource src,
+        TimeSpan? ttl = null)
+    {
         var clock = new StubClock();
-        var diag  = new NullDiagnostics();
-        var svc   = new SpecValidationService(src, clock, diag, ttl ?? TimeSpan.FromHours(1));
+        var diag = new NullDiagnostics();
+        var svc = new SpecValidationService(src, clock, diag, ttl ?? TimeSpan.FromHours(1));
         return (svc, src, clock);
     }
 
@@ -183,5 +190,121 @@ public class SpecValidatorTests
         clock.UtcNow = clock.UtcNow.AddHours(1); // jump past TTL
         await svc.ValidateAsync("GET", "/api/todos");
         Assert.Equal(2, src.CallCount); // refreshed
+    }
+
+    private static object ParameterSpec() => new
+    {
+        openapi = "3.0.0",
+        paths = new Dictionary<string, object>
+        {
+            ["/api/todos"] = new Dictionary<string, object>
+            {
+                ["get"] = new
+                {
+                    parameters = new object[]
+                    {
+                        new
+                        {
+                            name = "limit",
+                            @in = "query",
+                            required = true,
+                            schema = new { type = "integer" },
+                        },
+                        new
+                        {
+                            name = "X-Tenant",
+                            @in = "header",
+                            required = false,
+                            schema = new { type = "string" },
+                        },
+                    },
+                },
+            },
+            ["/api/todos/{id}"] = new Dictionary<string, object>
+            {
+                ["get"] = new
+                {
+                    parameters = new object[]
+                    {
+                        new
+                        {
+                            name = "id",
+                            @in = "path",
+                            required = true,
+                            schema = new { type = "integer" },
+                        },
+                    },
+                },
+            },
+        },
+    };
+
+    private static (SpecValidationService Svc, StubSpecSource Src) MakeParams()
+    {
+        var src = new StubSpecSource { Responder = () => JsonSerializer.Serialize(ParameterSpec()) };
+        var (svc, _, _) = MakeFrom(src);
+        return (svc, src);
+    }
+
+    [Fact]
+    public async Task Validate_MissingRequiredQueryParam_Severity60()
+    {
+        var (svc, _) = MakeParams();
+        await svc.InitializeAsync();
+
+        var result = await svc.ValidateAsync("GET", "/api/todos");
+
+        Assert.False(result!.Valid);
+        var v = Assert.Single(result.Violations);
+        Assert.Equal("MISSING_PARAM", v.Type);
+        Assert.Equal(60, v.Severity);
+        Assert.Equal("limit", v.Field);
+    }
+
+    [Fact]
+    public async Task Validate_InvalidQueryParamType_Severity30()
+    {
+        var (svc, _) = MakeParams();
+        await svc.InitializeAsync();
+
+        var result = await svc.ValidateAsync("GET", "/api/todos", query: new Dictionary<string, string>
+        {
+            ["limit"] = "not-a-number",
+        });
+
+        Assert.False(result!.Valid);
+        var v = Assert.Single(result.Violations);
+        Assert.Equal("TYPE_MISMATCH", v.Type);
+        Assert.Equal(30, v.Severity);
+    }
+
+    [Fact]
+    public async Task Validate_ValidQueryParam_Passes()
+    {
+        var (svc, _) = MakeParams();
+        await svc.InitializeAsync();
+
+        var result = await svc.ValidateAsync("GET", "/api/todos", query: new Dictionary<string, string>
+        {
+            ["limit"] = "25",
+        });
+
+        Assert.True(result!.Valid);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public async Task Validate_InvalidPathParamType_Severity30()
+    {
+        var (svc, _) = MakeParams();
+        await svc.InitializeAsync();
+
+        var result = await svc.ValidateAsync("GET", "/api/todos/abc");
+
+        Assert.False(result!.Valid);
+        var v = Assert.Single(result.Violations);
+        Assert.Equal("TYPE_MISMATCH", v.Type);
+        Assert.Equal(30, v.Severity);
+        Assert.Equal("id", v.Field);
     }
 }
