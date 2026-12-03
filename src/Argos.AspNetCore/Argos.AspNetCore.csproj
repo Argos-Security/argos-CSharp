@@ -1,13 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <TargetFrameworks>net6.0;net8.0;net9.0</TargetFrameworks>
     <PackageId>Argos.AspNetCore</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Argos Security</Authors>
-    <Description>Argos Security SDK integration for ASP.NET Core</Description>
+    <Description>Argos Security SDK integration for ASP.NET Core (.NET 6, 8 and 9).</Description>
   </PropertyGroup>
 
   <ItemGroup>

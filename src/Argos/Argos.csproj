@@ -2,16 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <LangVersion>12.0</LangVersion>
-    <Nullable>enable</Nullable>
     <PackageId>Argos</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Argos Security</Authors>
-    <Description>Argos Security SDK Core Library</Description>
+    <Description>Argos Security SDK core library: v2 event ingestion, blocklist checks, retries, circuit breaker and OpenAPI request validation.</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="9.0.4" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
 </Project>

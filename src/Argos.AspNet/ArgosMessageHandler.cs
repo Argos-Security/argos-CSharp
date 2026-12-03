@@ -49,11 +49,7 @@ public class ArgosMessageHandler : DelegatingHandler
             if (status.Blocked)
             {
                 var reason = status.BlockReason ?? "Access blocked by security policy";
-                var errorResponse = request.CreateResponse(HttpStatusCode.Forbidden);
-                errorResponse.Headers.Add("X-Argos-Verdict", "BLOCK");
-                errorResponse.Headers.Add("X-Argos-Reason", reason);
-                errorResponse.Content = new StringContent(JsonSerializer.Serialize(new { error = "blocked", reason }), Encoding.UTF8, "application/json");
-                return errorResponse;
+                return CreateBlockedResponse(request, reason);
             }
         }
 
@@ -70,11 +66,7 @@ public class ArgosMessageHandler : DelegatingHandler
                 if ("BLOCK".Equals(verdict, StringComparison.OrdinalIgnoreCase))
                 {
                     var reason = eventResult.Decision?.Reason ?? "Request blocked by security policy";
-                    var errorResponse = request.CreateResponse(HttpStatusCode.Forbidden);
-                    errorResponse.Headers.Add("X-Argos-Verdict", "BLOCK");
-                    errorResponse.Headers.Add("X-Argos-Reason", reason);
-                    errorResponse.Content = new StringContent(JsonSerializer.Serialize(new { error = "blocked", reason }), Encoding.UTF8, "application/json");
-                    return errorResponse;
+                    return CreateBlockedResponse(request, reason);
                 }
 
                 var response = await base.SendAsync(request, cancellationToken);
@@ -102,6 +94,22 @@ public class ArgosMessageHandler : DelegatingHandler
         }
     }
 
+    private static HttpResponseMessage CreateBlockedResponse(HttpRequestMessage request, string reason)
+    {
+#if NETFRAMEWORK
+        var response = request.CreateResponse(HttpStatusCode.Forbidden);
+#else
+        var response = new HttpResponseMessage(HttpStatusCode.Forbidden) { RequestMessage = request };
+#endif
+        response.Headers.Add("X-Argos-Verdict", "BLOCK");
+        response.Headers.Add("X-Argos-Reason", reason);
+        response.Content = new StringContent(
+            JsonSerializer.Serialize(new { error = "blocked", reason }),
+            Encoding.UTF8,
+            "application/json");
+        return response;
+    }
+
     private string GetClientIp(HttpRequestMessage request)
     {
         var trustedProxies = _client.Config.TrustedProxies;
@@ -123,12 +131,14 @@ public class ArgosMessageHandler : DelegatingHandler
             if (ip != null && !trustedProxies.Contains(ip)) return ip;
         }
 
-        if (request.Properties.TryGetValue("System.ServiceModel.Channels.RemoteEndpointMessageProperty", out var prop))
+#if NETFRAMEWORK
+        if (request.Properties.TryGetValue("System.ServiceModel.Channels.RemoteEndpointMessageProperty", out _))
         {
-            // Reflection or dynamic can be used here in a real scenario, or casting if referencing System.ServiceModel
-            // For simplicity in this demo wrapper, we return a placeholder.
+            // The real remote endpoint is supplied by the IIS host; this
+            // adapter cannot read it without a System.ServiceModel reference.
             return "127.0.0.1";
         }
+#endif
 
         return "127.0.0.1";
     }
@@ -176,7 +186,7 @@ public class ArgosMessageHandler : DelegatingHandler
             var qParams = System.Web.HttpUtility.ParseQueryString(request.RequestUri.Query);
             foreach (var key in qParams.AllKeys)
             {
-                if (key != null) query[key] = qParams[key];
+                if (key != null) query[key] = qParams[key] ?? string.Empty;
             }
         }
         data["query"] = query;

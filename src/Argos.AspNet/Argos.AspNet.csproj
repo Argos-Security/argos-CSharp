@@ -1,18 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net462</TargetFramework>
-    <LangVersion>12.0</LangVersion>
-    <Nullable>enable</Nullable>
+    <TargetFrameworks>net462;net8.0</TargetFrameworks>
     <PackageId>Argos.AspNet</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Argos Security</Authors>
-    <Description>Argos Security SDK integration for legacy ASP.NET Web API (System.Web)</Description>
+    <Description>Argos Security SDK integration for legacy ASP.NET Web API (System.Web / .NET Framework 4.6+).</Description>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net462'">
     <PackageReference Include="Microsoft.AspNet.WebApi.Core" Version="5.3.0" />
     <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Web" />
   </ItemGroup>
 
   <ItemGroup>
