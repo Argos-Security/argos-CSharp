@@ -24,12 +24,12 @@ public class IngestEventUseCase
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
     };
 
-    private readonly ArgosConfig            _config;
-    private readonly IArgosTransport        _transport;
-    private readonly SpecValidationService  _spec;
-    private readonly BlocklistCache         _cache;
-    private readonly BlockEntityUseCase     _block;
-    private readonly IDiagnostics           _diag;
+    private readonly ArgosConfig _config;
+    private readonly IArgosTransport _transport;
+    private readonly SpecValidationService _spec;
+    private readonly BlocklistCache _cache;
+    private readonly BlockEntityUseCase _block;
+    private readonly IDiagnostics _diag;
 
     public IngestEventUseCase(
         ArgosConfig config,
@@ -39,29 +39,30 @@ public class IngestEventUseCase
         BlockEntityUseCase block,
         IDiagnostics diag)
     {
-        _config    = config;
+        _config = config;
         _transport = transport;
-        _spec      = spec;
-        _cache     = cache;
-        _block     = block;
-        _diag      = diag;
+        _spec = spec;
+        _cache = cache;
+        _block = block;
+        _diag = diag;
     }
 
     public async Task<Event> ExecuteAsync(
         Dictionary<string, object> payload,
         Dictionary<string, string>? metadata)
     {
-        var meta = EventNormalizer.Normalize(payload, metadata, _config.EnvironmentId);
+        var payloadV2 = EventNormalizer.NormalizePayload(payload, metadata);
+        var meta = EventNormalizer.Normalize(payloadV2, metadata, _config.EnvironmentId);
         MetadataValidator.Validate(meta);
-        await AttachSpecValidationAsync(payload, meta);
+        await AttachSpecValidationAsync(payloadV2, meta);
 
         var res = await _transport.SendAsync(new TransportRequest(
             HttpMethod.Post,
             "/api/v1/ingest",
-            new { payload, metadata = meta }));
+            new { payload = payloadV2, metadata = meta }));
 
         var evt = ResponseInterpreter.Interpret<Event>(res);
-        evt.Payload = payload;
+        evt.Payload = payloadV2;
 
         if (_config.AutoBlockOnBlock && Verdict.IsBlock(evt.GetVerdict()))
             QueueAutoBlock(meta);
@@ -96,28 +97,40 @@ public class IngestEventUseCase
         out IDictionary<string, string>? query,
         out string? body)
     {
-        method  = ""; path = "";
+        method = ""; path = "";
         headers = null; query = null; body = null;
 
         if (!payload.TryGetValue("event", out var eventObj) || eventObj is not Dictionary<string, object> evt) return false;
         if (!evt.TryGetValue("method", out var methodObj) || methodObj is not string m) return false;
-        if (!evt.TryGetValue("path",   out var pathObj)   || pathObj   is not string p) return false;
+        if (!evt.TryGetValue("path", out var pathObj) || pathObj is not string p) return false;
 
         method = m; path = p;
 
         if (payload.TryGetValue("data", out var dataObj) && dataObj is Dictionary<string, object> data)
         {
-            if (data.TryGetValue("headers", out var hObj) && hObj is Dictionary<string, string> h) headers = h;
-            if (data.TryGetValue("query",   out var qObj) && qObj is Dictionary<string, string> q) query   = q;
-            if (data.TryGetValue("body",    out var bObj) && bObj is string b) body = b;
+            if (data.TryGetValue("headers", out var hObj)) headers = ToStringDictionary(hObj);
+            if (data.TryGetValue("query", out var qObj)) query = ToStringDictionary(qObj);
+            if (data.TryGetValue("body", out var bObj) && bObj is string b) body = b;
         }
         return true;
+    }
+
+    private static IDictionary<string, string>? ToStringDictionary(object? value)
+    {
+        if (value is Dictionary<string, string> strings) return strings;
+        if (value is IDictionary<string, object> objects)
+        {
+            var converted = new Dictionary<string, string>();
+            foreach (var kv in objects) converted[kv.Key] = kv.Value?.ToString() ?? string.Empty;
+            return converted;
+        }
+        return null;
     }
 
     private void QueueAutoBlock(Dictionary<string, string> meta)
     {
         if (!meta.TryGetValue("client_ip", out var ip)) return;
-        if (!meta.TryGetValue("env_id",    out var env)) return;
+        if (!meta.TryGetValue("env_id", out var env)) return;
 
         // Update cache eagerly so the next request is blocked before the
         // async API call returns.

@@ -52,8 +52,14 @@ internal static class ResponseInterpreter
             catch { /* fall through */ }
 
             evt ??= new Event();
+            evt.EventId ??= evt.Id;
+            evt.Id ??= evt.EventId;
             if (string.IsNullOrEmpty(evt.Signal)) evt.Signal = Verdict.Block;
-            evt.Decision ??= new Decision { Verdict = Verdict.Block, Reason = "Blocked by Argos security policy" };
+            evt.Decision ??= new Decision
+            {
+                Verdict = Verdict.Block,
+                Reason = evt.Reason ?? "Blocked by Argos security policy",
+            };
             return (T)(object)evt;
         }
 
@@ -78,7 +84,16 @@ internal static class ResponseInterpreter
             using var doc = JsonDocument.Parse(body);
             return (T)(object)doc.RootElement.Clone();
         }
-        return JsonSerializer.Deserialize<T>(body, ReadOpts)
+        var result = JsonSerializer.Deserialize<T>(body, ReadOpts)
             ?? throw new ArgosException("Failed to deserialize response");
+        if (result is Event evt)
+        {
+            evt.Id ??= evt.EventId;
+            evt.EventId ??= evt.Id;
+            var verdict = evt.GetVerdict();
+            if (evt.Decision == null && (!string.IsNullOrEmpty(verdict) || !string.IsNullOrEmpty(evt.Reason)))
+                evt.Decision = new Decision { Verdict = verdict, Reason = evt.Reason };
+        }
+        return result;
     }
 }

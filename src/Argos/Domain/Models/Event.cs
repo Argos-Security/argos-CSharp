@@ -35,6 +35,9 @@ public class Event
     [JsonPropertyName("anomaly_score")]
     public double? AnomalyScore { get; set; }
 
+    [JsonPropertyName("reason")]
+    public string? Reason { get; set; }
+
     /// <summary>
     /// Returns the normalized BLOCK/ALLOW verdict, checking every field
     /// the backend might populate (signal → verdict → decision.verdict).
