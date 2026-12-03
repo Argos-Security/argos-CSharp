@@ -13,15 +13,15 @@ namespace Argos.Application.UseCases;
 /// </summary>
 public class EventQueueUseCase
 {
-    private readonly ArgosConfig         _config;
-    private readonly IngestBatchUseCase  _batch;
+    private readonly ArgosConfig _config;
+    private readonly IngestBatchUseCase _batch;
     private readonly ConcurrentQueue<(Dictionary<string, object> Payload, Dictionary<string, string> Metadata)> _queue = new();
-    private readonly SemaphoreSlim       _flushLock = new(1, 1);
+    private readonly SemaphoreSlim _flushLock = new(1, 1);
 
     public EventQueueUseCase(ArgosConfig config, IngestBatchUseCase batch)
     {
         _config = config;
-        _batch  = batch;
+        _batch = batch;
     }
 
     public void Enqueue(Dictionary<string, object> payload, Dictionary<string, string>? metadata)
@@ -37,7 +37,7 @@ public class EventQueueUseCase
 
         try
         {
-            var payloads  = new List<Dictionary<string, object>>();
+            var payloads = new List<Dictionary<string, object>>();
             var metadatas = new List<Dictionary<string, string>>();
 
             while (_queue.TryDequeue(out var item))

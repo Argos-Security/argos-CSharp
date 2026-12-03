@@ -14,12 +14,12 @@ namespace Argos.Application.UseCases;
 public class DetectEnvironmentUseCase
 {
     private readonly IArgosTransport _transport;
-    private readonly ArgosConfig     _config;
+    private readonly ArgosConfig _config;
 
     public DetectEnvironmentUseCase(IArgosTransport transport, ArgosConfig config)
     {
         _transport = transport;
-        _config    = config;
+        _config = config;
     }
 
     public async Task ExecuteAsync()

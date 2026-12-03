@@ -18,7 +18,7 @@ public class CircuitBreaker
     public CircuitBreaker(int threshold, TimeSpan timeout)
     {
         _threshold = threshold <= 0 ? 5 : threshold;
-        _timeout   = timeout == TimeSpan.Zero ? TimeSpan.FromSeconds(60) : timeout;
+        _timeout = timeout == TimeSpan.Zero ? TimeSpan.FromSeconds(60) : timeout;
     }
 
     public bool IsOpen()

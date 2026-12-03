@@ -27,18 +27,18 @@ namespace Argos;
 /// </summary>
 public class ArgosClient : IArgosClient
 {
-    private readonly IArgosTransport     _transport;
-    private readonly bool                _ownsTransport;
+    private readonly IArgosTransport _transport;
+    private readonly bool _ownsTransport;
     private readonly SpecValidationService _specSvc;
 
-    private readonly IngestEventUseCase       _ingest;
-    private readonly IngestBatchUseCase       _ingestBatch;
-    private readonly CheckAccessUseCase       _checkAccess;
-    private readonly BlockEntityUseCase       _block;
-    private readonly GetDecisionUseCase       _getDecision;
+    private readonly IngestEventUseCase _ingest;
+    private readonly IngestBatchUseCase _ingestBatch;
+    private readonly CheckAccessUseCase _checkAccess;
+    private readonly BlockEntityUseCase _block;
+    private readonly GetDecisionUseCase _getDecision;
     private readonly DetectEnvironmentUseCase _detectEnv;
-    private readonly HealthCheckUseCase       _health;
-    private readonly EventQueueUseCase        _queue;
+    private readonly HealthCheckUseCase _health;
+    private readonly EventQueueUseCase _queue;
 
     private Timer? _flushTimer;
 
@@ -54,33 +54,33 @@ public class ArgosClient : IArgosClient
 
     // ─── DI-friendly ctor: full control over outbound ports ──────────────
     public ArgosClient(
-        ArgosConfig      config,
-        IArgosTransport  transport,
-        ISpecSource?     specSource  = null,
-        IClock?          clock       = null,
-        IDiagnostics?    diagnostics = null,
-        bool             ownsTransport = false)
+        ArgosConfig config,
+        IArgosTransport transport,
+        ISpecSource? specSource = null,
+        IClock? clock = null,
+        IDiagnostics? diagnostics = null,
+        bool ownsTransport = false)
     {
-        Config         = config ?? throw new ArgumentNullException(nameof(config));
-        _transport     = transport ?? throw new ArgumentNullException(nameof(transport));
+        Config = config ?? throw new ArgumentNullException(nameof(config));
+        _transport = transport ?? throw new ArgumentNullException(nameof(transport));
         _ownsTransport = ownsTransport;
 
-        clock       ??= SystemClock.Instance;
+        clock ??= SystemClock.Instance;
         diagnostics ??= TraceDiagnostics.Instance;
-        specSource  ??= new HttpSpecSource(_transport);
+        specSource ??= new HttpSpecSource(_transport);
 
         var breaker = new CircuitBreaker(config.CircuitBreakerThreshold, config.CircuitBreakerTimeout);
-        var cache   = new BlocklistCache(config.BlocklistCacheTTL);
+        var cache = new BlocklistCache(config.BlocklistCacheTTL);
 
-        _specSvc     = new SpecValidationService(specSource, clock, diagnostics, config.SpecCacheTTL);
+        _specSvc = new SpecValidationService(specSource, clock, diagnostics, config.SpecCacheTTL);
         _ingestBatch = new IngestBatchUseCase(config, transport);
-        _block       = new BlockEntityUseCase(transport);
-        _ingest      = new IngestEventUseCase(config, transport, _specSvc, cache, _block, diagnostics);
+        _block = new BlockEntityUseCase(transport);
+        _ingest = new IngestEventUseCase(config, transport, _specSvc, cache, _block, diagnostics);
         _checkAccess = new CheckAccessUseCase(transport, cache, breaker);
         _getDecision = new GetDecisionUseCase(transport);
-        _detectEnv   = new DetectEnvironmentUseCase(transport, config);
-        _health      = new HealthCheckUseCase(transport);
-        _queue       = new EventQueueUseCase(config, _ingestBatch);
+        _detectEnv = new DetectEnvironmentUseCase(transport, config);
+        _health = new HealthCheckUseCase(transport);
+        _queue = new EventQueueUseCase(config, _ingestBatch);
 
         // Fire-and-forget bootstrap. Both calls are best-effort: any failure
         // is logged via IDiagnostics and the SDK keeps running. Parity with

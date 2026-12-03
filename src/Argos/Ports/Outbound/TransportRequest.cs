@@ -10,9 +10,9 @@ namespace Argos.Ports.Outbound;
 /// </summary>
 public sealed class TransportRequest
 {
-    public HttpMethod Method   { get; }
-    public string     Endpoint { get; }
-    public object?    Body     { get; }
+    public HttpMethod Method { get; }
+    public string Endpoint { get; }
+    public object? Body { get; }
     public IReadOnlyDictionary<string, string>? ExtraHeaders { get; }
 
     public TransportRequest(
@@ -21,9 +21,9 @@ public sealed class TransportRequest
         object? body = null,
         IReadOnlyDictionary<string, string>? extraHeaders = null)
     {
-        Method       = method;
-        Endpoint     = endpoint;
-        Body         = body;
+        Method = method;
+        Endpoint = endpoint;
+        Body = body;
         ExtraHeaders = extraHeaders;
     }
 }

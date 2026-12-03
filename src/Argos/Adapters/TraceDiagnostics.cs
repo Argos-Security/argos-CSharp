@@ -11,7 +11,7 @@ namespace Argos.Adapters;
 public sealed class TraceDiagnostics : IDiagnostics
 {
     public static readonly TraceDiagnostics Instance = new();
-    public void Info(string m)  => Debug.WriteLine(m);
-    public void Warn(string m)  => Debug.WriteLine(m);
+    public void Info(string m) => Debug.WriteLine(m);
+    public void Warn(string m) => Debug.WriteLine(m);
     public void Error(string m) => Debug.WriteLine(m);
 }

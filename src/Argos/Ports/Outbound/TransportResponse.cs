@@ -6,16 +6,16 @@ namespace Argos.Ports.Outbound;
 /// </summary>
 public sealed class TransportResponse
 {
-    public int    StatusCode { get; }
-    public string Body       { get; }
+    public int StatusCode { get; }
+    public string Body { get; }
     public double? RetryAfterSeconds { get; }
 
-    public bool   IsSuccess  => StatusCode >= 200 && StatusCode < 300;
+    public bool IsSuccess => StatusCode >= 200 && StatusCode < 300;
 
     public TransportResponse(int statusCode, string body, double? retryAfterSeconds = null)
     {
-        StatusCode        = statusCode;
-        Body              = body ?? string.Empty;
+        StatusCode = statusCode;
+        Body = body ?? string.Empty;
         RetryAfterSeconds = retryAfterSeconds;
     }
 }

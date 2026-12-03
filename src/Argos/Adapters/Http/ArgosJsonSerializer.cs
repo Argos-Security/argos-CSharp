@@ -12,7 +12,7 @@ internal static class ArgosJsonSerializer
 {
     public static readonly JsonSerializerOptions Outbound = new()
     {
-        PropertyNamingPolicy   = JsonNamingPolicy.CamelCase,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
     };
 

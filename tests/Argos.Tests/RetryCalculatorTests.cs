@@ -58,7 +58,7 @@ public class RetryCalculatorTests
         var calc = new RetryCalculator(config);
 
         var delay3 = calc.CalculateDelay(3); // Should be 400 without max
-        
+
         Assert.Equal(TimeSpan.FromMilliseconds(300), delay3);
     }
 }

@@ -170,7 +170,7 @@ public class ArgosMiddleware
         foreach (var q in req.Query) query[q.Key] = q.Value.ToString();
         data["query"] = query;
 
-        bool isAjax = req.Headers.TryGetValue("X-Requested-With", out var rw) && rw == "XMLHttpRequest" || 
+        bool isAjax = req.Headers.TryGetValue("X-Requested-With", out var rw) && rw == "XMLHttpRequest" ||
                       req.Headers.TryGetValue("Accept", out var ac) && ac.ToString().Contains("application/json");
         data["is_ajax"] = isAjax;
         data["content_length"] = req.ContentLength ?? 0;

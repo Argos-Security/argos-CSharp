@@ -16,9 +16,9 @@ public class RetryCalculator
     {
         TimeSpan delay = _config.RetryStrategy switch
         {
-            RetryStrategy.Linear      => TimeSpan.FromMilliseconds(_config.RetryBaseDelay.TotalMilliseconds * attempt),
+            RetryStrategy.Linear => TimeSpan.FromMilliseconds(_config.RetryBaseDelay.TotalMilliseconds * attempt),
             RetryStrategy.Exponential => TimeSpan.FromMilliseconds(_config.RetryBaseDelay.TotalMilliseconds * Math.Pow(2, attempt - 1)),
-            _                          => _config.RetryBaseDelay,
+            _ => _config.RetryBaseDelay,
         };
 
         if (delay > _config.RetryMaxDelay) delay = _config.RetryMaxDelay;

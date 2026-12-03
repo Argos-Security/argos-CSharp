@@ -17,14 +17,14 @@ namespace Argos.Application.UseCases;
 public class CheckAccessUseCase
 {
     private readonly IArgosTransport _transport;
-    private readonly BlocklistCache  _cache;
-    private readonly CircuitBreaker  _breaker;
+    private readonly BlocklistCache _cache;
+    private readonly CircuitBreaker _breaker;
 
     public CheckAccessUseCase(IArgosTransport transport, BlocklistCache cache, CircuitBreaker breaker)
     {
         _transport = transport;
-        _cache     = cache;
-        _breaker   = breaker;
+        _cache = cache;
+        _breaker = breaker;
     }
 
     public Task<(bool Blocked, string? Reason)> IsIpBlockedAsync(string ip) =>
@@ -43,7 +43,7 @@ public class CheckAccessUseCase
             if (blocked)
             {
                 status.IpBlocked = true; status.IpReason = reason;
-                status.Blocked = true;   status.BlockReason = reason;
+                status.Blocked = true; status.BlockReason = reason;
             }
         }
 
@@ -73,7 +73,7 @@ public class CheckAccessUseCase
             var res = await _transport.SendAsync(new TransportRequest(HttpMethod.Get, endpoint));
             var element = ResponseInterpreter.Interpret<JsonElement>(res);
             var blocked = element.TryGetProperty("blocked", out var b) && b.GetBoolean();
-            var reason  = element.TryGetProperty("reason",  out var r) ? r.GetString() : null;
+            var reason = element.TryGetProperty("reason", out var r) ? r.GetString() : null;
             _cache.Set(cacheKey, blocked, reason);
             return (blocked, reason);
         }

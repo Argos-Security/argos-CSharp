@@ -17,26 +17,26 @@ namespace Argos.Application;
 /// </summary>
 public class SpecValidationService
 {
-    private readonly ISpecSource  _source;
-    private readonly IClock       _clock;
+    private readonly ISpecSource _source;
+    private readonly IClock _clock;
     private readonly IDiagnostics _diag;
-    private readonly TimeSpan     _ttl;
+    private readonly TimeSpan _ttl;
     private readonly SemaphoreSlim _lock = new(1, 1);
 
     private OpenApiSpec? _spec;
-    private DateTime?    _lastFetch;
+    private DateTime? _lastFetch;
 
     public SpecValidationService(ISpecSource source, IClock clock, IDiagnostics diag, TimeSpan ttl)
     {
         _source = source;
-        _clock  = clock;
-        _diag   = diag;
-        _ttl    = ttl;
+        _clock = clock;
+        _diag = diag;
+        _ttl = ttl;
     }
 
-    public bool      IsLoaded   => _spec != null;
-    public DateTime? LastFetch  => _lastFetch;
-    public int       PathCount  => _spec?.Paths.Count ?? 0;
+    public bool IsLoaded => _spec != null;
+    public DateTime? LastFetch => _lastFetch;
+    public int PathCount => _spec?.Paths.Count ?? 0;
 
     /// <summary>Eagerly fetch the spec. Swallows errors.</summary>
     public async Task InitializeAsync()
@@ -49,7 +49,7 @@ public class SpecValidationService
         string method,
         string path,
         IDictionary<string, string>? headers = null,
-        IDictionary<string, string>? query   = null,
+        IDictionary<string, string>? query = null,
         string? body = null)
     {
         await EnsureFreshAsync();

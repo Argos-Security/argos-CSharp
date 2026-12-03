@@ -34,7 +34,7 @@ public class ValidationTests
         {
             { "user.id", "123" }
         };
-        
+
         Assert.Throws<ArgosValidationException>(() => MetadataValidator.Validate(metadata));
     }
 }

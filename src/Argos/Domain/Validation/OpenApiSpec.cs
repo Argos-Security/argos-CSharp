@@ -57,13 +57,13 @@ public sealed class OpenApiSpec
     public sealed class CompiledPath
     {
         public string Template { get; }
-        public Regex  Pattern  { get; }
+        public Regex Pattern { get; }
         public IReadOnlyDictionary<string, JsonElement> Operations { get; }
 
         public CompiledPath(string template, Regex pattern, IReadOnlyDictionary<string, JsonElement> operations)
         {
-            Template   = template;
-            Pattern    = pattern;
+            Template = template;
+            Pattern = pattern;
             Operations = operations;
         }
     }

@@ -109,7 +109,7 @@ public class ArgosFunctionMiddleware : IFunctionsWorkerMiddleware
         }
 
         await next(context);
-        
+
         // Post-execution: we would ideally inject headers into the response here, 
         // but Azure Functions isolated worker makes modifying the response after execution slightly tricky 
         // if the function returns different types. We will leave it basic for now.
@@ -181,7 +181,7 @@ public class ArgosFunctionMiddleware : IFunctionsWorkerMiddleware
         var qParams = System.Web.HttpUtility.ParseQueryString(req.Url.Query);
         foreach (var key in qParams.AllKeys)
         {
-            if (key != null) query[key] = qParams[key];
+            if (key != null) query[key] = qParams[key] ?? string.Empty;
         }
         data["query"] = query;
 
