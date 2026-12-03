@@ -64,8 +64,14 @@ jobs:
     name: Integration · ASP.NET Core
     runs-on: ubuntu-latest
     needs: test
+    # Hermetic: no hosted-API credentials and no egress required. The demo
+    # talks to test-apps/_scripts/mock-argos.py, a local stand-in for the
+    # gateway that returns a real BLOCK verdict for the XSS payload.
     env:
-      ARGOS_API_KEY: ${{ secrets.ARGOS_TEST_API_KEY }}
+      ARGOS_API_KEY: ci-mock-key
+      ARGOS_BASE_URL: http://127.0.0.1:18700
+      APP_PORT: '18701'
+      MOCK_PORT: '18700'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -77,16 +83,38 @@ jobs:
       - name: Boot + smoke + block
         working-directory: test-apps/aspnetcore
         run: |
-          PORT=18701 dotnet run --no-build > /tmp/app.log 2>&1 &
-          PID=$!
-          for _ in $(seq 1 60); do
-            ss -ltn 2>/dev/null | grep -q ":18701" && break
-            sleep 0.5
+          set -euo pipefail
+
+          cleanup() {
+            local code=$?
+            trap - EXIT
+            [[ -n "${APP_PID:-}"  ]] && kill "$APP_PID"  2>/dev/null || true
+            [[ -n "${MOCK_PID:-}" ]] && kill "$MOCK_PID" 2>/dev/null || true
+            echo "::group::mock gateway log"; tail -40 /tmp/mock.log || true; echo "::endgroup::"
+            echo "::group::app log";         tail -40 /tmp/app.log  || true; echo "::endgroup::"
+            exit "$code"
+          }
+          trap cleanup EXIT
+
+          python3 "$GITHUB_WORKSPACE/test-apps/_scripts/mock-argos.py" "$MOCK_PORT" > /tmp/mock.log 2>&1 &
+          MOCK_PID=$!
+
+          for _ in $(seq 1 40); do
+            curl -sf --max-time 1 "http://127.0.0.1:$MOCK_PORT/health" > /dev/null && break
+            sleep 0.25
           done
-          sleep 5
-          bash $GITHUB_WORKSPACE/test-apps/_scripts/smoke.sh 18701 "cs/aspnetcore"
-          if [[ -n "${ARGOS_API_KEY:-}" ]]; then
-            bash $GITHUB_WORKSPACE/test-apps/_scripts/block-fresh.sh 18701 "cs/aspnetcore"
-          fi
-          kill $PID 2>/dev/null || true
-          tail -20 /tmp/app.log
+          curl -sf --max-time 2 "http://127.0.0.1:$MOCK_PORT/health" > /dev/null \
+            || { echo "mock gateway did not start"; cat /tmp/mock.log; exit 1; }
+
+          PORT="$APP_PORT" dotnet "$GITHUB_WORKSPACE/test-apps/aspnetcore/bin/Debug/net8.0/ArgosTestAspNetCore.dll" > /tmp/app.log 2>&1 &
+          APP_PID=$!
+
+          for _ in $(seq 1 80); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 1 "http://127.0.0.1:$APP_PORT/" || true)
+            [[ "$code" = "200" ]] && break
+            sleep 0.25
+          done
+          [[ "${code:-000}" = "200" ]] || { echo "app did not answer on :$APP_PORT (last=$code)"; cat /tmp/app.log; exit 1; }
+
+          bash "$GITHUB_WORKSPACE/test-apps/_scripts/smoke.sh" "$APP_PORT" "cs/aspnetcore"
+          bash "$GITHUB_WORKSPACE/test-apps/_scripts/block-fresh.sh" "$APP_PORT" "cs/aspnetcore"
