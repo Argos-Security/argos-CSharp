@@ -28,7 +28,7 @@ jobs:
           - dotnet: '10.0.x'
             tfm: net10.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ matrix.dotnet }}
@@ -41,7 +41,7 @@ jobs:
     name: Build all target frameworks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
@@ -73,7 +73,7 @@ jobs:
       APP_PORT: '18701'
       MOCK_PORT: '18700'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
