@@ -28,12 +28,14 @@ out=$(curl -s -o /dev/null --max-time 10 \
   -H "x-forwarded-for: $FAKE_IP" \
   -H "x-user-id: attacker-smoke-test-$$" \
   -d "$PAYLOAD" \
-  -w '%{http_code}|%header{x-argos-verdict}|%header{x-argos-reason}' 2>/dev/null)
+  -w '%{http_code}|%header{x-argos-verdict}|%header{x-argos-reason}|%header{x-argos-error}' 2>/dev/null)
 
 status=${out%%|*}
 rest=${out#*|}
 verdict=${rest%%|*}
-reason=${rest##*|}
+rest=${rest#*|}
+reason=${rest%%|*}
+sdk_error=${rest##*|}
 
 ok="✓"; fail="✗"
 if [[ "$status" = "403" ]] || [[ "${verdict^^}" = "BLOCK" ]]; then
@@ -41,5 +43,6 @@ if [[ "$status" = "403" ]] || [[ "${verdict^^}" = "BLOCK" ]]; then
   exit 0
 else
   echo "[$LABEL] BLOCK=$fail status=$status verdict='${verdict:-<none>}' (ip=$FAKE_IP — XSS not blocked)"
+  [[ -n "$sdk_error" ]] && echo "[$LABEL]   x-argos-error: $sdk_error"
   exit 1
 fi

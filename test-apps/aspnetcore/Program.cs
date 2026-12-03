@@ -7,11 +7,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 var apiKey = System.Environment.GetEnvironmentVariable("ARGOS_API_KEY")
              ?? "demo-key";
+// Overridable so CI can point the demo at the hermetic mock gateway
+// (test-apps/_scripts/mock-argos.py) instead of the hosted API.
+var baseUrl = System.Environment.GetEnvironmentVariable("ARGOS_BASE_URL")
+              ?? "https://api.argossecops.com";
 
 builder.Services.AddArgos(o =>
 {
     o.ApiKey  = apiKey;
-    o.BaseUrl = "https://api.argossecops.com";
+    o.BaseUrl = baseUrl;
 });
 
 var app = builder.Build();
