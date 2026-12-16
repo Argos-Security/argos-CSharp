@@ -1,5 +1,6 @@
 # Argos Security C# SDK
 
+[![CI](https://github.com/Argos-Security/argos-CSharp/actions/workflows/ci.yml/badge.svg)](https://github.com/Argos-Security/argos-CSharp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 The C# SDK for the Argos Security API. It ingests events using the **v2
