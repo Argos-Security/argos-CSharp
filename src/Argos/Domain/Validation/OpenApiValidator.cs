@@ -9,7 +9,7 @@ namespace Argos.Validation;
 /// <summary>
 /// Pure validator: given a parsed <see cref="OpenApiSpec"/> and a request
 /// (method/path/body/headers/query), produce a <see cref="SpecValidationResult"/>.
-/// No I/O, no caching — composed with a spec source by the application layer.
+/// No I/O, no caching - composed with a spec source by the application layer.
 /// </summary>
 public static class OpenApiValidator
 {

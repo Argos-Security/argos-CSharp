@@ -1,4 +1,4 @@
-# Azure Functions — wiring example
+# Azure Functions - wiring example
 
 Azure Functions requires the **Azure Functions Core Tools** (`func`) and a
 specific project layout (`host.json`, `local.settings.json`, `Program.cs`).
@@ -45,4 +45,4 @@ func start
 ```
 
 The `Argos.AzureFunctions` package is referenced from
-[`sdk/argos-c#/src/Argos.AzureFunctions/`](../../../argos-c#/src/Argos.AzureFunctions/).
+[`src/Argos.AzureFunctions/`](../../src/Argos.AzureFunctions/).

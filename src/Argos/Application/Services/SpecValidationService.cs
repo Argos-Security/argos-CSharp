@@ -12,7 +12,7 @@ namespace Argos.Application;
 /// (refreshed via <see cref="ISpecSource"/> with the configured TTL) and
 /// delegates pure validation to <see cref="OpenApiValidator"/>.
 ///
-/// Fails open — fetch/parse errors are reported via <see cref="IDiagnostics"/>
+/// Fails open - fetch/parse errors are reported via <see cref="IDiagnostics"/>
 /// and yield a <c>null</c> validation result (callers treat as "skipped").
 /// </summary>
 public class SpecValidationService

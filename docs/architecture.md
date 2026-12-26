@@ -5,13 +5,13 @@
 `argos-CSharp` is a multi-framework .NET client for the Argos Security API. It
 owns five concerns:
 
-1. **Wire contract** — `{payload, metadata}` + `X-API-Key` / `X-Environment-ID`.
-2. **v2 normalisation** — flat events become `{schema_version, event, actor,
+1. **Wire contract** - `{payload, metadata}` + `X-API-Key` / `X-Environment-ID`.
+2. **v2 normalisation** - flat events become `{schema_version, event, actor,
    data}`, or are rejected before I/O.
-3. **Resilience** — retries for 5xx/transport errors and a process-local
+3. **Resilience** - retries for 5xx/transport errors and a process-local
    circuit breaker.
-4. **Local acceleration** — TTL blocklist cache and an async event queue.
-5. **Request validation** — optional OpenAPI validation attached to metadata.
+4. **Local acceleration** - TTL blocklist cache and an async event queue.
+5. **Request validation** - optional OpenAPI validation attached to metadata.
 
 Scoring is server-side; the SDK transports and interprets verdicts.
 

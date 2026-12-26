@@ -12,7 +12,7 @@ public interface ISpecSource
 {
     /// <summary>
     /// Fetch the raw OpenAPI document. Implementations should return
-    /// <c>null</c> (rather than throw) when the document is unavailable —
+    /// <c>null</c> (rather than throw) when the document is unavailable -
     /// callers will treat the validator as inactive.
     /// </summary>
     Task<string?> FetchAsync(CancellationToken cancellationToken = default);

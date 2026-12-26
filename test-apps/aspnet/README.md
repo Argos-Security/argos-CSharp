@@ -1,4 +1,4 @@
-# ASP.NET Web API (legacy / .NET Framework) — wiring example
+# ASP.NET Web API (legacy / .NET Framework) - wiring example
 
 `Argos.AspNet` targets the legacy `System.Web` stack (.NET Framework 4.6+,
 IIS-hosted). It cannot be built or run on a Linux dev container without
@@ -34,4 +34,4 @@ public static class WebApiConfig
 ```
 
 The package source is at
-[`sdk/argos-c#/src/Argos.AspNet/`](../../../argos-c#/src/Argos.AspNet/).
+[`src/Argos.AspNet/`](../../src/Argos.AspNet/).

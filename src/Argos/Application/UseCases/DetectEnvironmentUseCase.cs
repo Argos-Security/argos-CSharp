@@ -7,7 +7,7 @@ namespace Argos.Application.UseCases;
 
 /// <summary>
 /// Best-effort: ask the gateway who we are (env_id, org_id) using
-/// only the API key. Failure is silent — the SDK continues without
+/// only the API key. Failure is silent - the SDK continues without
 /// a populated environment_id (the backend will derive it from the
 /// API key during ingest anyway).
 /// </summary>

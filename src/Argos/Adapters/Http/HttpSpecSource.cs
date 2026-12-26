@@ -7,7 +7,7 @@ using Argos.Ports.Outbound;
 namespace Argos.Adapters.Http;
 
 /// <summary>
-/// Default <see cref="ISpecSource"/> — fetches the OpenAPI document
+/// Default <see cref="ISpecSource"/> - fetches the OpenAPI document
 /// from <c>GET /api/v1/spec</c> via the configured transport.
 /// </summary>
 public sealed class HttpSpecSource : ISpecSource

@@ -42,7 +42,7 @@ if [[ "$status" = "403" ]] || [[ "${verdict^^}" = "BLOCK" ]]; then
   echo "[$LABEL] BLOCK=$ok status=$status verdict='${verdict:-<none>}' (ip=$FAKE_IP)"
   exit 0
 else
-  echo "[$LABEL] BLOCK=$fail status=$status verdict='${verdict:-<none>}' (ip=$FAKE_IP — XSS not blocked)"
+  echo "[$LABEL] BLOCK=$fail status=$status verdict='${verdict:-<none>}' (ip=$FAKE_IP - XSS not blocked)"
   [[ -n "$sdk_error" ]] && echo "[$LABEL]   x-argos-error: $sdk_error"
   exit 1
 fi

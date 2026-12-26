@@ -4,7 +4,7 @@ namespace Argos.Adapters.Http;
 
 /// <summary>
 /// Single source of truth for wire-format JSON. The backend expects
-/// snake_case / lower-camelCase keys (payload, metadata, env_id, …) —
+/// snake_case / lower-camelCase keys (payload, metadata, env_id, …) -
 /// not the PascalCase that <c>System.Text.Json</c> emits by default
 /// from anonymous types.
 /// </summary>

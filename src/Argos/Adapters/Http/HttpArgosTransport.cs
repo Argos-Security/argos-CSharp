@@ -11,7 +11,7 @@ using Argos.Ports.Outbound;
 namespace Argos.Adapters.Http;
 
 /// <summary>
-/// Default outbound transport adapter — wraps <see cref="HttpClient"/>,
+/// Default outbound transport adapter - wraps <see cref="HttpClient"/>,
 /// applies the SDK's headers, runs the retry loop, and feeds
 /// success / failure into the circuit breaker.
 ///

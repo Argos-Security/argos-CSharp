@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Version>1.1.0</Version>
-    <Authors>Mohamed Salahy</Authors>
+    <Authors>Mohamed Abdullah Salahi</Authors>
     <Company>Argos Security</Company>
     <Copyright>Copyright (c) 2026 Argos-Security</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

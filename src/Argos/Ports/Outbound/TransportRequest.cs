@@ -6,7 +6,7 @@ namespace Argos.Ports.Outbound;
 /// <summary>
 /// Request envelope handed to an <see cref="IArgosTransport"/>.
 /// Carries everything the transport needs to construct an HTTP call
-/// — but is itself I/O-agnostic.
+/// - but is itself I/O-agnostic.
 /// </summary>
 public sealed class TransportRequest
 {

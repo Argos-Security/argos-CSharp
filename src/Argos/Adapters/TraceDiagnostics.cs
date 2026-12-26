@@ -4,7 +4,7 @@ using Argos.Ports.Outbound;
 namespace Argos.Adapters;
 
 /// <summary>
-/// Default <see cref="IDiagnostics"/> — writes to
+/// Default <see cref="IDiagnostics"/> - writes to
 /// <see cref="System.Diagnostics.Debug"/>. Host apps can swap in a
 /// Microsoft.Extensions.Logging adapter without touching the SDK.
 /// </summary>

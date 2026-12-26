@@ -3,7 +3,7 @@ using System;
 namespace Argos.Domain.Resilience;
 
 /// <summary>
-/// Computes the delay before retry attempt N. Pure — no I/O, no sleeping.
+/// Computes the delay before retry attempt N. Pure - no I/O, no sleeping.
 /// </summary>
 public class RetryCalculator
 {

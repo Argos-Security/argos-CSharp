@@ -1,7 +1,7 @@
 namespace Argos.Ports.Outbound;
 
 /// <summary>
-/// Raw transport response — bytes + status only. The application layer
+/// Raw transport response - bytes + status only. The application layer
 /// is responsible for deserializing into typed models.
 /// </summary>
 public sealed class TransportResponse

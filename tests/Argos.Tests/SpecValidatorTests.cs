@@ -12,7 +12,7 @@ namespace Argos.Tests;
 
 /// <summary>
 /// Tests target <see cref="SpecValidationService"/> directly through its
-/// outbound ports (<see cref="ISpecSource"/> + <see cref="IClock"/>) —
+/// outbound ports (<see cref="ISpecSource"/> + <see cref="IClock"/>) -
 /// no HTTP, no real time, no shared <c>HttpClient</c>.
 /// </summary>
 public class SpecValidatorTests

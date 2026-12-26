@@ -13,7 +13,7 @@ semantic versioning.
   to an unrelated project on nuget.org.
 - The package project URL points at the public documentation rather than the
   private source repository.
- — 2026-12-03
+2026-12-03
 
 ### Added
 
@@ -61,6 +61,6 @@ semantic versioning.
   demo against it through `ARGOS_BASE_URL`, so it no longer depends on the
   hosted API or a repository secret. Failures now surface the app/mock logs.
 
-## [1.0.0] — 2026-01-01
+## [1.0.0] - 2026-01-01
 
 - Initial SDK (core, ASP.NET Core, Azure Functions, legacy ASP.NET adapters).
