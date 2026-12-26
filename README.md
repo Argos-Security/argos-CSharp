@@ -19,9 +19,13 @@ Current version: **1.1.0** ([changelog](CHANGELOG.md)).
 | `Argos.Sdk.AzureFunctions` | `net8.0` | Isolated-worker middleware + DI |
 | `Argos.Sdk.AspNet` | `net462`, `net8.0` | `DelegatingHandler` for Web API / legacy hosts |
 
+> The packages are not published to NuGet yet. Pack them from a checkout and
+> add them from the local folder:
+
 ```bash
-dotnet add package Argos.Sdk
-dotnet add package Argos.Sdk.AspNetCore   # or Argos.Sdk.AzureFunctions / Argos.Sdk.AspNet
+dotnet pack Argos.sln -c Release -o ./nupkg
+dotnet add package Argos.Sdk --source ./nupkg
+dotnet add package Argos.Sdk.AspNetCore --source ./nupkg   # or Argos.Sdk.AzureFunctions / Argos.Sdk.AspNet
 ```
 
 ## Quick start (verified output)
@@ -93,11 +97,11 @@ is normalised into:
 
 | Flat input | v2 destination | Default |
 |---|---|---|
-| `event_type`, `type` | `event.type` | **required** — rejected if absent |
+| `event_type`, `type` | `event.type` | **required**, rejected if absent |
 | `method`, `http_method` | `event.method` | `POST` |
 | `path`, `route`, `url` | `event.path` | `/` |
 | `timestamp`, `time` | `event.timestamp` | current UTC instant |
-| `client_ip`, `ip_address`, `ip`, `metadata.client_ip` | `actor.ip` | **required** — rejected if absent |
+| `client_ip`, `ip_address`, `ip`, `metadata.client_ip` | `actor.ip` | **required**, rejected if absent |
 | `user_id`, `userId`, `metadata.externalID` | `actor.user_id` | absent |
 | `user_agent`, `userAgent`, `metadata.userAgent` | `actor.ua` | absent |
 | `body`, `query`, `headers` | `data.*` | empty maps; `body_encoding=json` when a body exists |
